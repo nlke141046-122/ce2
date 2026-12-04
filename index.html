@@ -55,7 +55,7 @@ textarea.in{font-size:18px;min-height:80px}
 .btn.g{background:var(--green)}.btn.r{background:var(--red)}.btn.b{background:var(--blue)}
 .btn:disabled{opacity:.45}
 .row{display:flex;gap:10px}
-.row>*{flex:1}
+.row>*{flex:1;min-width:0}input[type=date].in{min-width:0;padding-left:10px;padding-right:6px}
 .sbtn{border:0;border-radius:12px;padding:10px 14px;font-size:16px;font-weight:700;background:var(--bg);color:var(--ink)}
 .sbtn.g{background:var(--green);color:#fff}.sbtn.r{background:var(--red);color:#fff}.sbtn.b{background:var(--blue);color:#fff}.sbtn.o{background:#fff;border:2px solid var(--line)}
 /* big clock button */
@@ -224,7 +224,14 @@ const T4={
 th:{places:'สถานที่ของบริษัท / หน้างาน',placesHint:'เมื่อพนักงานกดลงเวลาในรัศมีของสถานที่ในรายการนี้ จะแสดงชื่อที่ตั้งไว้ ถ้าไม่อยู่ในรายการ ระบบจะดึงชื่อสถานที่จาก Google Maps ให้เอง',placeName:'ชื่อสถานที่',coords:'พิกัด (ละติจูด, ลองจิจูด)',useMyLoc:'📍 ใช้ตำแหน่งที่ยืนอยู่ตอนนี้',radius:'รัศมี (เมตร)',addPlace:'+ บันทึกสถานที่',del:'ลบ',errPlace:'กรุณาใส่ชื่อสถานที่และพิกัดให้ถูกต้อง',confirmDelPlace:'ลบสถานที่นี้?',meters:'ม.',placeEg:'เช่น สำนักงาน CE2'},
 en:{places:'Company sites',placesHint:'When staff clock in within a site\'s radius, its name is shown. Otherwise the place name comes from Google Maps.',placeName:'Place name',coords:'Coordinates (lat, lng)',useMyLoc:'📍 Use my current location',radius:'Radius (m)',addPlace:'+ Save place',del:'Delete',errPlace:'Enter a place name and valid coordinates',confirmDelPlace:'Delete this place?',meters:'m',placeEg:'e.g. CE2 Office'},
 my:{places:'ကုမ္ပဏီ နေရာများ',placesHint:'ဤစာရင်းရှိ နေရာ၏ အချင်းဝက်အတွင်း အချိန်မှတ်လျှင် သတ်မှတ်ထားသော အမည်ကို ပြမည်။ မဟုတ်ပါက Google Maps မှ နေရာအမည်ကို ပြမည်။',placeName:'နေရာအမည်',coords:'ကိုဩဒိနိတ် (lat, lng)',useMyLoc:'📍 လက်ရှိတည်နေရာ သုံးရန်',radius:'အချင်းဝက် (မီတာ)',addPlace:'+ နေရာ သိမ်းရန်',del:'ဖျက်ရန်',errPlace:'နေရာအမည်နှင့် ကိုဩဒိနိတ် မှန်ကန်စွာ ထည့်ပါ',confirmDelPlace:'ဤနေရာကို ဖျက်မလား?',meters:'မီ',placeEg:'ဥပမာ CE2 ရုံး'}};
-['th','en','my'].forEach(l=>Object.assign(T[l],T2[l],T3[l],T4[l]));
+const T5={
+th:{remTitle:'ตั้งเตือนเวลาเข้า-ออกงาน',remBody:'มือถือจะเตือนทุกวันจันทร์–เสาร์ เวลา 8:30 และ 17:30 แม้ไม่ได้เปิดแอป (กดครั้งเดียว)',remBtn:'เพิ่มการเตือนลงปฏิทิน',remDone:'กดเพิ่มแล้ว ✓ ถ้ายังไม่ขึ้นในปฏิทิน กดอีกครั้งได้',remGoogle:'ใช้ Google ปฏิทิน (Android) กดทีละรายการ แล้วตั้งการแจ้งเตือนเป็น "เมื่อเริ่ม":',remIn:'เตือนเข้างาน',remOut:'เตือนออกงาน',remTip:'อยากให้ดังแม้เปิดโหมดเงียบ ให้ตั้งนาฬิกาปลุกในมือถือเพิ่ม',remS1:'อย่าลืมกดเข้างาน CE2',remS2:'อย่าลืมกดออกงาน CE2'},
+en:{remTitle:'Clock-in / clock-out reminders',remBody:'Your phone will remind you Monday–Saturday at 8:30 and 17:30, even when the app is closed (tap once)',remBtn:'Add reminders to calendar',remDone:'Added ✓ If they are not in your calendar, tap again',remGoogle:'Using Google Calendar (Android)? Tap each one, then set the notification to "At start":',remIn:'Clock-in reminder',remOut:'Clock-out reminder',remTip:'To ring even on silent, also set an alarm on your phone',remS1:'Remember to clock in (CE2)',remS2:'Remember to clock out (CE2)'},
+my:{remTitle:'အလုပ်ဝင်/ဆင်း သတိပေးချက်',remBody:'တနင်္လာ–စနေ 8:30 နှင့် 17:30 တွင် ဖုန်းက သတိပေးမည် (တစ်ကြိမ်သာ နှိပ်ရန်)',remBtn:'ပြက္ခဒိန်တွင် သတိပေးချက် ထည့်ရန်',remDone:'ထည့်ပြီး ✓ ပြက္ခဒိန်တွင် မပေါ်သေးလျှင် ထပ်နှိပ်ပါ',remGoogle:'Google Calendar (Android) သုံးလျှင် တစ်ခုချင်း နှိပ်ပြီး သတိပေးချိန်ကို "At start" ထားပါ:',remIn:'အလုပ်ဝင် သတိပေး',remOut:'အလုပ်ဆင်း သတိပေး',remTip:'အသံပိတ်ထားစဉ် မြည်စေလိုလျှင် ဖုန်းတွင် နှိုးစက်လည်း ထားပါ',remS1:'CE2 အလုပ်ဝင် နှိပ်ရန် မမေ့ပါနှင့်',remS2:'CE2 အလုပ်ဆင်း နှိပ်ရန် မမေ့ပါနှင့်'}};
+const T6={th:{rangeTitle:'Export ตามช่วงวันที่',rangeHint:'เลือกวันเริ่มต้นและวันสิ้นสุด เช่น 1–4 ธ.ค. หรือข้ามเดือนได้ (สูงสุด 1 ปี)',rangeBtn:'Export Excel ตามช่วงวันที่',rangeMax:'เลือกช่วงวันที่ได้ไม่เกิน 1 ปี'},
+en:{rangeTitle:'Export by date range',rangeHint:'Pick a start and end date, e.g. 1–4 Dec; ranges can span months (max 1 year)',rangeBtn:'Export Excel for date range',rangeMax:'The range can be at most 1 year'},
+my:{rangeTitle:'ရက်အပိုင်းအခြားဖြင့် Export',rangeHint:'စတင်ရက်နှင့် ပြီးဆုံးရက် ရွေးပါ (ဥပမာ ဒီ ၁–၄)၊ လကျော်လည်း ရသည် (အများဆုံး ၁ နှစ်)',rangeBtn:'ရက်အပိုင်းအခြား Excel ထုတ်ရန်',rangeMax:'အများဆုံး ၁ နှစ်သာ ရွေးနိုင်သည်'}};
+['th','en','my'].forEach(l=>Object.assign(T[l],T2[l],T3[l],T4[l],T5[l],T6[l]));
 const LOCALE={th:'th-TH-u-ca-buddhist',en:'en-GB',my:'my-MM'};
 
 /* ===================== HELPERS ===================== */
@@ -441,8 +448,12 @@ const AST_TH={requested:'รอโอน',transferred:'โอนแล้ว',re
 const LOGH=['วันที่','รหัส','ชื่อ','เวลาเข้า','สถานะ','สถานที่เข้า','พิกัดเข้า','แผนที่เข้า','เวลาออก','สถานที่ออก','พิกัดออก','แผนที่ออก','ชั่วโมง'];
 const LOGW=[12,7,26,9,9,30,20,42,9,30,20,42,8];
 const OTH=['วันที่','รหัส','ชื่อ','เข้า OT','ออก OT','ชั่วโมง OT','สถานที่เข้า','พิกัดเข้า','แผนที่เข้า','สถานที่ออก','พิกัดออก','แผนที่ออก'];const OTW=[12,7,26,9,9,10,30,20,42,30,20,42];
-function otRow(o){return[o.date,o.empId,o.name,o.in,o.out||'',Number(o.hours||0),o.inPlace||'',o.inLoc,o.inMap,o.outPlace||'',o.outLoc||'',o.outMap||'']}
-function logRow(l){return[l.date,l.empId,l.name,l.in,l.late?'สาย':'ตรงเวลา',l.inPlace||'',l.inLoc,l.inMap,l.out||'',l.outPlace||'',l.outLoc||'',l.outMap||'',Number(l.hours||0)]}
+function otRow(o){return[xlDate(o.date),o.empId,o.name,xlTime(o.in),xlTime(o.out),Number(o.hours||0),o.inPlace||'',o.inLoc,o.inMap,o.outPlace||'',o.outLoc||'',o.outMap||'']}
+// เวลา/วันที่เป็นค่าจริงของ Excel (ใช้กับสูตรในไฟล์เงินเดือนได้) แสดงแบบ 8:30 / 2/12/2026 แถบสูตรขึ้น 8:30:00 AM
+function xlTime(hm){const m=/^(\d{1,2}):(\d{2})/.exec(hm||'');return m?{t:'n',v:(+m[1]*60+ +m[2])/1440,z:'h:mm'}:''}
+function xlDate(d){const a=String(d||'').slice(0,10).split('-').map(Number);if(a.length<3||!a[0])return d||'';return{t:'n',v:(Date.UTC(a[0],a[1]-1,a[2])-Date.UTC(1899,11,30))/86400000,z:'d/m/yyyy'}}
+const shortName=n=>String(n||'').replace(/^(นาย|นางสาว|นาง)\s*/,'');
+function logRow(l){return[xlDate(l.date),l.empId,l.name,xlTime(l.in),l.late?'สาย':'ตรงเวลา',l.inPlace||'',l.inLoc,l.inMap,xlTime(l.out),l.outPlace||'',l.outLoc||'',l.outMap||'',Number(l.hours||0)]}
 function sheet(rows,w){const ws=XLSX.utils.aoa_to_sheet(rows);if(w)ws['!cols']=w.map(x=>({wch:x}));return ws}
 function saveBook(wb,filename){
   if(typeof XLSX==='undefined')return err(t('dlNo'),'');
@@ -461,19 +472,56 @@ function exportMine(){
   XLSX.utils.book_append_sheet(wb,sheet([LOGH].concat(s.logs.map(logRow)),LOGW),'บันทึกเวลา');
   saveBook(wb,'CE2_'+e.id+'_'+m+'.xlsx');
 }
-function exportAll(){
-  const m=st.repMonth,d=st.rep[m];if(!d)return;const wb=XLSX.utils.book_new();
-  const sum=[['รหัส','ชื่อ','ตำแหน่ง','สถานะ','วันทำงาน','มาสาย(วัน)','ลาป่วย','ลากิจ','ลาพักร้อน','ลาอื่นๆ','รวมวันลา','ชั่วโมงรวม','ชั่วโมง OT','ยอดเบิก(บาท)']];
-  d.employees.forEach(e=>{const s=stats(d.logs,d.leaves,d.advances,e.id,m,d.ot);sum.push([e.id,e.name,e.position,e.active?'ทำงานอยู่':'ลาออก',s.work,s.late,s.lv.sick,s.lv.personal,s.lv.vacation,s.lv.other,s.leave,+s.hours.toFixed(2),+s.otHours.toFixed(2),s.adv])});
-  XLSX.utils.book_append_sheet(wb,sheet(sum,[7,26,22,10,9,10,7,7,9,8,9,10,10,12]),'สรุปรายเดือน');
-  const logs=d.logs.slice().sort((a,b)=>a.date===b.date?String(a.empId).localeCompare(b.empId):(a.date<b.date?-1:1));
-  XLSX.utils.book_append_sheet(wb,sheet([LOGH].concat(logs.map(logRow)),LOGW),'บันทึกเวลา');
-  const ots=(d.ot||[]).slice().sort((a,b)=>a.date===b.date?String(a.empId).localeCompare(b.empId):(a.date<b.date?-1:1));
-  XLSX.utils.book_append_sheet(wb,sheet([OTH].concat(ots.map(otRow)),OTW),'OT');
-  XLSX.utils.book_append_sheet(wb,sheet([['รหัส','ชื่อ','ประเภท','ตั้งแต่','ถึง','จำนวนวัน','เหตุผล','สถานะ','ผู้อนุมัติ','วันที่ส่ง']].concat(d.leaves.map(l=>[l.empId,l.name,TYPE_TH[l.type],l.from,l.to,l.days,l.reason,LST_TH[l.status],l.by||'',l.created])),[7,26,10,12,12,9,28,11,26,16]),'การลา');
-  XLSX.utils.book_append_sheet(wb,sheet([['รหัส','ชื่อ','ชื่อเล่น','จำนวนเงิน','สถานะ','วันที่ขอ','วันที่โอน','ผู้โอน','วันที่ยืนยัน']].concat(d.advances.map(a=>[a.empId,a.name,a.nickname,a.amount,AST_TH[a.status],a.created,a.paidAt||'',a.paidBy||'',a.confirmedAt||''])),[7,26,12,12,14,16,16,24,16]),'การเบิกเงิน');
+function exportAll(){const m=st.repMonth,[yy,mm]=m.split('-').map(Number);exportRange(m+'-01',m+'-'+pad(new Date(yy,mm,0).getDate()),m)}
+function exportPicked(){const f=(document.getElementById('rf')||{}).value,to=(document.getElementById('rt')||{}).value;
+  if(!f||!to||to<f)return err(t('errDate'),'');
+  if((parseYmd(to)-parseYmd(f))/86400000>370)return err(t('rangeMax'),'');
+  st.rgFrom=f;st.rgTo=to;exportRange(f,to)}
+async function fetchRange(from,to){
+  const months=[];for(let m=from.slice(0,7);m<=to.slice(0,7)&&months.length<14;m=shiftMonth(m,1))months.push(m);
+  const parts=[];for(const m of months){const r=await api('adminMonth',{month:m});st.rep[m]=r;parts.push(r)}
+  const uniq=(arr,key)=>{const seen={};return arr.filter(x=>{const k=key(x);if(seen[k])return false;seen[k]=1;return true})};
+  const cat=k=>[].concat.apply([],parts.map(p=>p[k]||[]));
+  return{employees:parts[parts.length-1].employees,logs:cat('logs'),ot:cat('ot'),leaves:uniq(cat('leaves'),l=>l.id),advances:uniq(cat('advances'),a=>a.id)};
+}
+function daysInRange(l,from,to){let n=0;for(let d=parseYmd(l.from),i=0;ymd(d)<=l.to&&i<400;d=addDays(d,1),i++){const ds=ymd(d);if(d.getDay()!==0&&ds>=from&&ds<=to)n++}return n}
+function statsRange(d,empId,from,to){
+  const inR=x=>{x=String(x||'').slice(0,10);return x>=from&&x<=to};
+  const logs=d.logs.filter(l=>l.empId===empId&&inR(l.date)).sort((a,b)=>a.date<b.date?-1:1);
+  const otRows=(d.ot||[]).filter(o=>o.empId===empId&&inR(o.date));
+  const lv={sick:0,personal:0,vacation:0,other:0};
+  d.leaves.filter(l=>l.empId===empId&&l.status==='approved').forEach(l=>lv[l.type]=(lv[l.type]||0)+daysInRange(l,from,to));
+  const adv=d.advances.filter(a=>a.empId===empId&&inR(a.created)).reduce((s2,a)=>s2+Number(a.amount||0),0);
+  return{logs,otRows,otHours:otRows.reduce((s2,o)=>s2+Number(o.hours||0),0),work:logs.length,late:logs.filter(l=>l.late).length,hours:logs.reduce((s2,l)=>s2+Number(l.hours||0),0),lv,leave:lv.sick+lv.personal+lv.vacation+lv.other,adv};
+}
+async function exportRange(from,to,monthTag){
+  if(typeof XLSX==='undefined')return err(t('dlNo'),'');
+  busy(t('dl'));let d;
+  try{d=await fetchRange(from,to)}catch(e){return handleErr(e)}
+  closeModal();
+  const inR=x=>{x=String(x||'').slice(0,10);return x>=from&&x<=to};
+  const byDateEmp=(a,b)=>a.date===b.date?String(a.empId).localeCompare(String(b.empId),undefined,{numeric:true}):(a.date<b.date?-1:1);
+  const wb=XLSX.utils.book_new(),todayS=ymd(new Date());
+  // ชีทแบบไฟล์เงินเดือน: ทุกวันในช่วง (ยกเว้นอาทิตย์ที่ไม่มีคนทำงาน) × พนักงานทุกคน เรียงตามรหัส
+  {const emps=d.employees.filter(e=>e.active||d.logs.some(l=>l.empId===e.id&&inR(l.date))).slice().sort((a,b)=>String(a.id).localeCompare(String(b.id),undefined,{numeric:true}));
+   const rows=[['รหัส','ชื่อ','วันที่','เวลาเข้า','เวลาออก','ลงเข้า','ลงออก','เข้า OT','ออก OT','ชั่วโมง OT','หมายเหตุ']];
+   for(let dt=parseYmd(from),i=0;ymd(dt)<=to&&i<400;dt=addDays(dt,1),i++){const ds=ymd(dt);if(ds>todayS)break;
+     const any=d.logs.some(l=>l.date===ds)||(d.ot||[]).some(o=>o.date===ds);if(dt.getDay()===0&&!any)continue;
+     emps.forEach(e=>{const l=d.logs.find(x=>x.empId===e.id&&x.date===ds),o=(d.ot||[]).filter(x=>x.empId===e.id&&x.date===ds),lv=d.leaves.find(x=>x.empId===e.id&&x.status==='approved'&&ds>=x.from&&ds<=x.to);
+       rows.push([e.id,shortName(e.name),xlDate(ds),xlTime(st.settings.start),xlTime(st.settings.end),l?xlTime(l.in):'',l?xlTime(l.out):'',o[0]?xlTime(o[0].in):'',o.length?xlTime(o[o.length-1].out):'',o.length?+o.reduce((s2,x)=>s2+Number(x.hours||0),0).toFixed(2):'',lv?TYPE_TH[lv.type]:(l&&l.late?'สาย':'')])})}
+   XLSX.utils.book_append_sheet(wb,sheet(rows,[7,22,11,9,9,9,9,9,9,10,10]),'ลงเวลา(เงินเดือน)');}
+  const sum=[['ช่วงวันที่',xlDate(from),'ถึง',xlDate(to)],['รหัส','ชื่อ','ตำแหน่ง','สถานะ','วันทำงาน','มาสาย(วัน)','ลาป่วย','ลากิจ','ลาพักร้อน','ลาอื่นๆ','รวมวันลา','ชั่วโมงรวม','ชั่วโมง OT','ยอดเบิก(บาท)']];
+  d.employees.forEach(e=>{const s2=statsRange(d,e.id,from,to);sum.push([e.id,e.name,e.position,e.active?'ทำงานอยู่':'ลาออก',s2.work,s2.late,s2.lv.sick,s2.lv.personal,s2.lv.vacation,s2.lv.other,s2.leave,+s2.hours.toFixed(2),+s2.otHours.toFixed(2),s2.adv])});
+  XLSX.utils.book_append_sheet(wb,sheet(sum,[11,26,22,10,9,10,7,7,9,8,9,10,10,12]),'สรุป');
+  XLSX.utils.book_append_sheet(wb,sheet([LOGH].concat(d.logs.filter(l=>inR(l.date)).sort(byDateEmp).map(logRow)),LOGW),'บันทึกเวลา');
+  XLSX.utils.book_append_sheet(wb,sheet([OTH].concat((d.ot||[]).filter(o=>inR(o.date)).sort(byDateEmp).map(otRow)),OTW),'OT');
+  const lvs=d.leaves.filter(l=>l.from<=to&&l.to>=from);
+  XLSX.utils.book_append_sheet(wb,sheet([['รหัส','ชื่อ','ประเภท','ตั้งแต่','ถึง','จำนวนวัน','เหตุผล','สถานะ','ผู้อนุมัติ','วันที่ส่ง']].concat(lvs.map(l=>[l.empId,l.name,TYPE_TH[l.type],xlDate(l.from),xlDate(l.to),l.days,l.reason,LST_TH[l.status],l.by||'',l.created])),[7,26,10,12,12,9,28,11,26,16]),'การลา');
+  const avs=d.advances.filter(a=>inR(a.created));
+  XLSX.utils.book_append_sheet(wb,sheet([['รหัส','ชื่อ','ชื่อเล่น','จำนวนเงิน','สถานะ','วันที่ขอ','วันที่โอน','ผู้โอน','วันที่ยืนยัน']].concat(avs.map(a=>[a.empId,a.name,a.nickname,a.amount,AST_TH[a.status],a.created,a.paidAt||'',a.paidBy||'',a.confirmedAt||''])),[7,26,12,12,14,16,16,24,16]),'การเบิกเงิน');
   XLSX.utils.book_append_sheet(wb,sheet([['รหัส','ชื่อ','เบอร์โทร','ตำแหน่ง','สถานะ','ผู้ดูแลระบบ','มือถือ']].concat(d.employees.map(e=>[e.id,e.name,e.phone||'รอเบอร์',e.position,e.active?'ทำงานอยู่':'ลาออก',e.isAdmin?'ใช่':'',e.devStatus==='approved'?'อนุมัติแล้ว':e.devStatus==='pending'?'รออนุมัติ':'ยังไม่ลงทะเบียน'])),[7,26,14,22,10,10,16]),'รายชื่อพนักงาน');
-  saveBook(wb,'CE2_ลงเวลา_'+m+'.xlsx');
+  saveBook(wb,'CE2_ลงเวลา_'+(monthTag||(from+'_ถึง_'+to))+'.xlsx');
+  render();
 }
 
 /* ===================== VIEWS ===================== */
@@ -531,8 +579,17 @@ function vTime(e){
    <div class="st"><div class="k">🏠 ${t('outAt')}</div><div class="v">${log&&log.out?esc(log.out):'<span class="muted">'+t('notYet')+'</span>'}</div></div>
   </div>${log?`<div class="small" style="margin-top:10px">☀️ ${placeLink(log.inMap,log.inPlace)}</div>${log.out?`<div class="small" style="margin-top:4px">🏠 ${placeLink(log.outMap,log.outPlace)}</div>`:''}`:''}</div>
   <div class="card"><h3>${t('recent')}</h3>${recent?`<div class="list">${recent.length?recent.map(l=>`<div><div><b>${sd(l.date,{weekday:'short',day:'numeric',month:'short'})}</b><div class="small muted">${esc(l.in)} – ${l.out?esc(l.out):'…'}</div></div>${latePill(l)}</div>`).join(''):`<div class="muted">${t('none')}</div>`}</div>`:loadingBox()}</div>
+  ${reminderCard()}
   <div class="pad"><button class="btn ghost" onclick="logout()">${t('logout')}</button></div>`;
 }
+function gcalLink(title,st2,en2){const base='https://calendar.google.com/calendar/render?action=TEMPLATE';return base+'&text='+encodeURIComponent(title)+'&dates=20261205T'+st2+'/20261205T'+en2+'&ctz=Asia%2FBangkok&recur='+encodeURIComponent('RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR,SA')+'&details='+encodeURIComponent(location.href.split('?')[0])}
+function remTapped(){lsSet('ce2_rem','1');setTimeout(render,800)}
+function reminderCard(){const done=lsGet('ce2_rem')==='1';
+  return `<div class="card"><h3>🔔 ${t('remTitle')}</h3><div class="small muted">${t('remBody')}</div>
+  <a class="btn b" style="display:block;text-align:center;text-decoration:none" href="reminder-${st.lang}.ics" onclick="remTapped()">🔔 ${t('remBtn')}</a>
+  ${done?`<div class="small" style="margin-top:8px;color:var(--green);font-weight:700">${t('remDone')}</div>`:''}
+  ${isIOS()?'':`<div class="small muted" style="margin-top:10px">${t('remGoogle')}</div><div class="row" style="margin-top:6px"><a class="sbtn o" style="text-align:center;text-decoration:none" target="_blank" rel="noopener" href="${gcalLink(t('remS1'),'083000','083500')}">${t('remIn')}</a><a class="sbtn o" style="text-align:center;text-decoration:none" target="_blank" rel="noopener" href="${gcalLink(t('remS2'),'173000','173500')}">${t('remOut')}</a></div>`}
+  <div class="small muted" style="margin-top:10px">⏰ ${t('remTip')}</div></div>`;}
 function vLeave(){
   const m=curMonth();ensureMy(m);const my=st.my[m];const today=ymd(new Date());
   const types=[['sick','🤒'],['personal','📋'],['vacation','🏖️'],['other','📌']];
@@ -625,7 +682,11 @@ function aRep(){
   const m=st.repMonth;ensureRep(m);const d=st.rep[m];
   if(!d)return monthNav('repMonth')+loadingBox();
   const list=d.employees.filter(e=>e.active||d.logs.some(l=>l.empId===e.id));
+  const rf=st.rgFrom||(m+'-01'),rt=st.rgTo||(m===curMonth()?ymd(new Date()):m+'-'+pad(new Date(+m.slice(0,4),+m.slice(5,7),0).getDate()));
   return monthNav('repMonth')+`<div class="pad"><button class="btn b" onclick="exportAll()">${t('exportAll')}</button></div>
+  <div class="card"><h3>📅 ${t('rangeTitle')}</h3><div class="small muted">${t('rangeHint')}</div>
+  <div class="row" style="margin-top:10px"><div><label class="f small">${t('from')}</label><input class="in" type="date" id="rf" value="${rf}" style="font-size:17px"></div><div><label class="f small">${t('to')}</label><input class="in" type="date" id="rt" value="${rt}" style="font-size:17px"></div></div>
+  <button class="btn g" onclick="exportPicked()">⬇ ${t('rangeBtn')}</button></div>
   <div class="card scroll"><table class="tbl"><thead><tr><th>${t('empName')}</th><th>${t('work')}</th><th>${t('late')}</th><th>${t('leaveDays')}</th><th>${t('hr')}</th><th>OT</th><th>฿</th></tr></thead><tbody>
   ${list.map(e=>{const s=stats(d.logs,d.leaves,d.advances,e.id,m,d.ot);return `<tr><td><b>${esc(e.id)}</b> ${esc(e.name)}</td><td>${s.work}</td><td style="color:${s.late?'var(--red)':''}">${s.late}</td><td>${s.leave}</td><td>${s.hours.toFixed(0)}</td><td>${s.otHours.toFixed(1)}</td><td>${money(s.adv)}</td></tr>`}).join('')}</tbody></table></div>`;
 }
@@ -661,7 +722,7 @@ function render(){
   else{const e=st.me;if(st.tab==='admin'&&!e.isAdmin)st.tab='time';
     h=header()+({time:vTime,leave:vLeave,adv:vAdv,sum:vSum,admin:vAdmin}[st.tab])(e)+navBar();}
   // keep typed values in forms across re-render
-  const keep={};['ph','an','aa','lr','lf','lt','pn','pc','pr'].forEach(id=>{const el=document.getElementById(id);if(el)keep[id]=el.value});
+  const keep={};['ph','an','aa','lr','lf','lt','pn','pc','pr','rf','rt'].forEach(id=>{const el=document.getElementById(id);if(el)keep[id]=el.value});
   document.getElementById('app').innerHTML=h;
   Object.keys(keep).forEach(id=>{const el=document.getElementById(id);if(el&&keep[id]!=='')el.value=keep[id]});
 }
